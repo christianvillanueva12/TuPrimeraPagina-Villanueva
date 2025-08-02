@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mi Increíble Blog{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; color: #333; }
+        header { background-color: #333; color: #fff; padding: 1em 0; text-align: center; }
+        header h1 { margin: 0; }
+        nav { background-color: #555; padding: 0.5em 0; text-align: center; }
+        nav a { color: #fff; text-decoration: none; padding: 0.5em 1em; }
+        nav a:hover { background-color: #777; }
+        .container { width: 80%; margin: 2em auto; background-color: #fff; padding: 2em; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        footer { text-align: center; padding: 1em 0; background-color: #333; color: #fff; position: fixed; width: 100%; bottom: 0; }
+        .post-card { border: 1px solid #ddd; padding: 1em; margin-bottom: 1em; border-radius: 5px; }
+        .post-card h2 a { color: #007bff; text-decoration: none; }
+        .post-card h2 a:hover { text-decoration: underline; }
+        .form-group { margin-bottom: 1em; }
+        .form-group label { display: block; margin-bottom: 0.5em; font-weight: bold; }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box; /* Incluye el padding y el borde en el ancho y alto total del elemento */
+        }
+        .form-group button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .form-group button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Mi Blog de Django</h1>
+    </header>
+    <nav>
+        <a href="{% url 'post_list' %}">Inicio</a> |
+        <a href="{% url 'author_create' %}">Nuevo Autor</a> |
+        <a href="{% url 'category_create' %}">Nueva Categoría</a> |
+        <a href="{% url 'post_create' %}">Nueva Entrada</a> |
+        <a href="{% url 'post_search' %}">Buscar Entradas</a>
+    </nav>
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+    <footer>
+        <p>&copy; 2025 Mi Blog de Django</p>
+    </footer>
+</body>
+</html>

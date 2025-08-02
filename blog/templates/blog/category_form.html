@@ -1,0 +1,25 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Crear {{ model_name }} - Mi Increíble Blog{% endblock %}
+
+{% block content %}
+    <h2>Crear {{ model_name }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.help_text %}
+                    <small style="color: #666;">{{ field.help_text }}</small>
+                {% endif %}
+                {% for error in field.errors %}
+                    <p style="color: red;">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <div class="form-group">
+            <button type="submit">Guardar</button>
+        </div>
+    </form>
+{% endblock %}

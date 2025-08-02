@@ -1,0 +1,25 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Todas las Entradas - Mi Increíble Blog{% endblock %}
+
+{% block content %}
+    <h2>Todas las Entradas del Blog</h2>
+    {% if posts %}
+        {% for post in posts %}
+            <div class="post-card">
+                <h2><a href="{% url 'post_detail' pk=post.pk %}">{{ post.title }}</a></h2>
+                <p>Por {{ post.author.name }} el {{ post.pub_date|date:"j F, Y" }}</p>
+                <p>Categorías:
+                    {% for category in post.categories.all %}
+                        {{ category.name }}{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        Sin categorías.
+                    {% endfor %}
+                </p>
+                <p>{{ post.content|truncatechars:200 }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No se encontraron entradas.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Buscar Entradas - Mi Increíble Blog{% endblock %}
+
+{% block content %}
+    <h2>Buscar Entradas del Blog</h2>
+    <form method="get">
+        <div class="form-group">
+            {{ form.query.label_tag }}
+            {{ form.query }}
+            <button type="submit">Buscar</button>
+        </div>
+    </form>
+
+    <h3>Resultados de la Búsqueda:</h3>
+    {% if results %}
+        {% for post in results %}
+            <div class="post-card">
+                <h2><a href="{% url 'post_detail' pk=post.pk %}">{{ post.title }}</a></h2>
+                <p>Por {{ post.author.name }} el {{ post.pub_date|date:"j F, Y" }}</p>
+                <p>{{ post.content|truncatechars:200 }}</p>
+            </div>
+        {% endfor %}
+    {% elif form.is_valid and form.cleaned_data.query %}
+        <p>No se encontraron entradas que coincidan con tu búsqueda.</p>
+    {% else %}
+        <p>Ingresa una palabra clave para buscar entradas.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,2 @@
+[console_scripts]
+mi_sistema_compras = mi_sistema_compras.app:menu
